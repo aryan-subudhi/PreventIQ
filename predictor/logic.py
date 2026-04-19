@@ -1,55 +1,75 @@
+import joblib
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "ml" / "model.pkl"
+
+model = joblib.load(MODEL_PATH)
+
+
 def calculate_bmi(weight, height):
-    height_m = height / 100
-    bmi = weight / (height_m ** 2)
-    return round(bmi, 2)
+    h = height / 100
+    return round(weight / (h * h), 2)
 
 
 def predict_risk(data):
     bmi = calculate_bmi(data.weight, data.height)
 
-    diabetes = 0
-    bp = 0
-    obesity = 0
+    features = [[
+        data.age,
+        bmi,
+        data.exercise_days,
+        data.stress_level,
+        data.sugar_intake,
+        1 if data.family_history else 0
+    ]]
 
-    # Diabetes Risk
-    if data.family_history:
-        diabetes += 25
-    if data.sugar_intake >= 7:
-        diabetes += 25
-    if bmi > 27:
-        diabetes += 20
-    if data.exercise_days < 2:
-        diabetes += 15
-    if data.age > 45:
-        diabetes += 15
+    prediction = model.predict(features)[0]
 
-    # Blood Pressure Risk
-    if data.stress_level >= 7:
-        bp += 30
-    if data.sleep_hours < 6:
-        bp += 25
-    if data.smoking:
-        bp += 20
-    if bmi > 28:
-        bp += 15
-    if data.age > 40:
-        bp += 10
+    score = 20
 
-    # Obesity Risk
+    if bmi > 25:
+        score += 15
     if bmi > 30:
-        obesity += 50
-    elif bmi > 25:
-        obesity += 30
+        score += 10
 
-    if data.exercise_days < 2:
-        obesity += 20
+    if data.exercise_days < 3:
+        score += 10
 
-    if data.sugar_intake >= 7:
-        obesity += 15
+    if data.stress_level > 6:
+        score += 10
+
+    if data.sugar_intake > 6:
+        score += 15
+
+    if data.family_history:
+        score += 15
+
+    if prediction == 1:
+        score += 10
+
+    diabetes = min(score, 100)
+
+    bp = min(
+        15 +
+        (15 if data.stress_level > 6 else 0) +
+        (10 if data.sleep_hours < 6 else 0) +
+        (10 if data.smoking else 0) +
+        (10 if bmi > 27 else 0),
+        100
+    )
+
+    obesity = min(
+        10 +
+        (20 if bmi > 25 else 0) +
+        (20 if bmi > 30 else 0) +
+        (10 if data.exercise_days < 3 else 0),
+        100
+    )
 
     return {
         "bmi": bmi,
-        "diabetes": min(diabetes, 100),
-        "bp": min(bp, 100),
-        "obesity": min(obesity, 100)
+        "diabetes": diabetes,
+        "bp": bp,
+        "obesity": obesity
     }

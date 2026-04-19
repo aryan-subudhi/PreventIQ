@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 class="fw-bold text-success mb-4">📊 Admin Analytics Dashboard</h1>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-box text-center">
+            <h6>Total Users</h6>
+            <h2>{{ total_users }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-box text-center">
+            <h6>Assessments</h6>
+            <h2>{{ total_assessments }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-box text-center">
+            <h6>Avg BMI</h6>
+            <h2>{{ avg_bmi }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-box text-center">
+            <h6>High Risk Users</h6>
+            <h2>{{ high_risk }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body">
+                <h4 class="mb-3">Risk Distribution</h4>
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body">
+                <h4 class="mb-3">Average Risk Scores</h4>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load Chart.js HERE directly -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Low', 'Medium', 'High'],
+            datasets: [{
+                data: {{ risk_data|safe }}
+            }]
+        }
+    });
+
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Diabetes', 'BP', 'Obesity'],
+            datasets: [{
+                data: {{ avg_risk_data|safe }}
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

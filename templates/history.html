@@ -9,6 +9,12 @@
 
         {% if records %}
 
+        <!-- Trend Chart -->
+        <div class="mb-5">
+            <canvas id="trendChart" height="100"></canvas>
+        </div>
+
+        <!-- History Table -->
         <div class="table-responsive">
             <table class="table table-bordered table-hover align-middle">
 
@@ -20,6 +26,7 @@
                         <th>Diabetes</th>
                         <th>BP</th>
                         <th>Obesity</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
 
@@ -32,6 +39,13 @@
                         <td>{{ item.diabetes }}%</td>
                         <td>{{ item.bp }}%</td>
                         <td>{{ item.obesity }}%</td>
+                        <td>
+                            <a href="{% url 'delete_record' item.id %}"
+                               class="btn btn-sm btn-danger rounded-pill"
+                               onclick="return confirm('Delete this record?');">
+                                Delete
+                            </a>
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -45,9 +59,89 @@
 
         {% endif %}
 
-        <a href="/" class="btn btn-success rounded-pill mt-3">New Assessment</a>
+        <div class="mt-4">
+            <a href="/" class="btn btn-success rounded-pill">
+                New Assessment
+            </a>
+        </div>
 
     </div>
 </div>
+
+{% if records %}
+<script>
+const labels = [
+    {% for item in records reversed %}
+        "{{ item.created_at|date:'d M' }}",
+    {% endfor %}
+];
+
+const bmiData = [
+    {% for item in records reversed %}
+        {{ item.bmi }},
+    {% endfor %}
+];
+
+const diabetesData = [
+    {% for item in records reversed %}
+        {{ item.diabetes }},
+    {% endfor %}
+];
+
+const bpData = [
+    {% for item in records reversed %}
+        {{ item.bp }},
+    {% endfor %}
+];
+
+const obesityData = [
+    {% for item in records reversed %}
+        {{ item.obesity }},
+    {% endfor %}
+];
+
+new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [
+            {
+                label: 'BMI',
+                data: bmiData,
+                tension: 0.3
+            },
+            {
+                label: 'Diabetes Risk',
+                data: diabetesData,
+                tension: 0.3
+            },
+            {
+                label: 'BP Risk',
+                data: bpData,
+                tension: 0.3
+            },
+            {
+                label: 'Obesity Risk',
+                data: obesityData,
+                tension: 0.3
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top'
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endif %}
 
 {% endblock %}
