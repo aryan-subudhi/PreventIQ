@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body p-5">
+
+        <h1 class="fw-bold text-success mb-4">📜 My Assessment History</h1>
+
+        {% if records %}
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-success">
+                    <tr>
+                        <th>Date</th>
+                        <th>Name</th>
+                        <th>BMI</th>
+                        <th>Diabetes</th>
+                        <th>BP</th>
+                        <th>Obesity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in records %}
+                    <tr>
+                        <td>{{ item.created_at|date:"d M Y H:i" }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.bmi }}</td>
+                        <td>{{ item.diabetes }}%</td>
+                        <td>{{ item.bp }}%</td>
+                        <td>{{ item.obesity }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <p class="text-muted">No assessments found yet.</p>
+
+        {% endif %}
+
+        <a href="/" class="btn btn-success rounded-pill mt-3">New Assessment</a>
+
+    </div>
+</div>
+
+{% endblock %}

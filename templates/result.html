@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+
+        <div class="card shadow-lg border-0 rounded-4 mb-4">
+            <div class="card-body p-5">
+
+                <h1 class="fw-bold text-success">Hello, {{ user.name }} 👋</h1>
+                <p class="text-muted">Here is your personalized health forecast.</p>
+
+                <hr>
+
+                <div class="row text-center mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h5>BMI</h5>
+                            <h2>{{ result.bmi }}</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h5>Diabetes</h5>
+                            <h2>{{ result.diabetes }}%</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h5>Blood Pressure</h5>
+                            <h2>{{ result.bp }}%</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h5>Obesity</h5>
+                            <h2>{{ result.obesity }}%</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <canvas id="riskChart" height="100"></canvas>
+
+            </div>
+        </div>
+
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body p-4">
+
+                <h3 class="fw-bold mb-3">Recommendations</h3>
+
+                <ul class="list-group list-group-flush">
+
+                    {% if result.diabetes > 50 %}
+                    <li class="list-group-item">🍬 Reduce sugar intake and walk daily.</li>
+                    {% endif %}
+
+                    {% if result.bp > 50 %}
+                    <li class="list-group-item">😌 Reduce stress and improve sleep quality.</li>
+                    {% endif %}
+
+                    {% if result.obesity > 50 %}
+                    <li class="list-group-item">🏃 Exercise regularly and control calories.</li>
+                    {% endif %}
+
+                    {% if result.diabetes <= 50 and result.bp <= 50 and result.obesity <= 50 %}
+                    <li class="list-group-item">✅ Great job! Maintain your healthy lifestyle.</li>
+                    {% endif %}
+
+                </ul>
+
+                <div class="mt-4">
+                    <a href="/" class="btn btn-outline-success rounded-pill">Check Again</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const ctx = document.getElementById('riskChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Diabetes', 'Blood Pressure', 'Obesity'],
+        datasets: [{
+            label: 'Risk %',
+            data: [
+                {{ result.diabetes }},
+                {{ result.bp }},
+                {{ result.obesity }}
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}
