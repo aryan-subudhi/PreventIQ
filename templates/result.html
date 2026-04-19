@@ -1,113 +1,79 @@
 {% extends 'base.html' %}
-
 {% block content %}
 
-<div class="row">
-    <div class="col-lg-10 mx-auto">
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body p-5">
 
-        <div class="card shadow-lg border-0 rounded-4 mb-4">
-            <div class="card-body p-5">
+        <h1 class="fw-bold text-success mb-3">
+            📊 Your Health Forecast
+        </h1>
 
-                <h1 class="fw-bold text-success">Hello, {{ user.name }} 👋</h1>
-                <p class="text-muted">Here is your personalized health forecast.</p>
+        <div class="row g-4 text-center mb-4">
 
-                <hr>
-
-                <div class="row text-center mb-4">
-                    <div class="col-md-3">
-                        <div class="stat-box">
-                            <h5>BMI</h5>
-                            <h2>{{ result.bmi }}</h2>
-                        </div>
-                    </div>
-
-                    <div class="col-md-3">
-                        <div class="stat-box">
-                            <h5>Diabetes</h5>
-                            <h2>{{ result.diabetes }}%</h2>
-                        </div>
-                    </div>
-
-                    <div class="col-md-3">
-                        <div class="stat-box">
-                            <h5>Blood Pressure</h5>
-                            <h2>{{ result.bp }}%</h2>
-                        </div>
-                    </div>
-
-                    <div class="col-md-3">
-                        <div class="stat-box">
-                            <h5>Obesity</h5>
-                            <h2>{{ result.obesity }}%</h2>
-                        </div>
-                    </div>
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <h6>BMI</h6>
+                    <h2>{{ result.bmi }}</h2>
                 </div>
-
-                <canvas id="riskChart" height="100"></canvas>
-
-                <div class="mt-4 d-flex gap-2">
-                    <a href="{% url 'download_pdf' user.id %}" class="btn btn-success rounded-pill">
-                        Download PDF
-                    </a>
-
-                    <a href="/" class="btn btn-outline-success rounded-pill">
-                        New Assessment
-                    </a>
-                </div>
-
             </div>
+
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <h6>Diabetes</h6>
+                    <h2>{{ result.diabetes }}%</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <h6>BP</h6>
+                    <h2>{{ result.bp }}%</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <h6>Obesity</h6>
+                    <h2>{{ result.obesity }}%</h2>
+                </div>
+            </div>
+
         </div>
 
-        <div class="card shadow border-0 rounded-4">
-            <div class="card-body p-4">
+        <canvas id="riskChart" height="100"></canvas>
 
-                <h3 class="fw-bold mb-3">Recommendations</h3>
+        <hr class="my-4">
 
-                <ul class="list-group list-group-flush">
+        <h4 class="mb-3">🧠 Why These Results?</h4>
 
-                    {% if result.diabetes > 50 %}
-                    <li class="list-group-item">🍬 Reduce sugar intake and walk daily.</li>
-                    {% endif %}
+        <ul class="list-group list-group-flush mb-4">
+            {% for item in result.explanations %}
+                <li class="list-group-item">{{ item }}</li>
+            {% endfor %}
+        </ul>
 
-                    {% if result.bp > 50 %}
-                    <li class="list-group-item">😌 Reduce stress and improve sleep quality.</li>
-                    {% endif %}
-
-                    {% if result.obesity > 50 %}
-                    <li class="list-group-item">🏃 Exercise regularly and control calories.</li>
-                    {% endif %}
-
-                    {% if result.diabetes <= 50 and result.bp <= 50 and result.obesity <= 50 %}
-                    <li class="list-group-item">✅ Great job! Maintain your healthy lifestyle.</li>
-                    {% endif %}
-
-                </ul>
-
-            </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="/" class="btn btn-success">New Assessment</a>
+            <a href="/history/" class="btn btn-outline-secondary">History</a>
         </div>
 
     </div>
 </div>
 
 <script>
-const ctx = document.getElementById('riskChart');
-
-new Chart(ctx, {
+new Chart(document.getElementById('riskChart'), {
     type: 'bar',
     data: {
-        labels: ['Diabetes', 'Blood Pressure', 'Obesity'],
+        labels: ['Diabetes', 'BP', 'Obesity'],
         datasets: [{
-            label: 'Risk %',
             data: [
                 {{ result.diabetes }},
                 {{ result.bp }},
                 {{ result.obesity }}
-            ],
-            borderWidth: 1
+            ]
         }]
     },
     options: {
-        responsive: true,
         scales: {
             y: {
                 beginAtZero: true,

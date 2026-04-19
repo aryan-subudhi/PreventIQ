@@ -1,42 +1,213 @@
 body {
-    background: linear-gradient(to right, #f4f8f7, #eef7f5);
-    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f4fff8, #eef7ff);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
+/* Navbar */
+.premium-navbar {
+    background: linear-gradient(90deg, #0f9d58, #198754);
+    padding: 14px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.navbar-brand {
+    color: white !important;
+}
+
+/* Buttons */
+.nav-btn,
+.nav-btn-outline,
+.nav-btn-warning {
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    border: none;
+}
+
+.nav-btn {
+    background: white;
+    color: #198754;
+}
+
+.nav-btn-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.7);
+}
+
+.nav-btn-warning {
+    background: #ffc107;
+    color: #212529;
+}
+
+/* Cards */
 .card {
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     background: white;
 }
 
+/* Stat Boxes */
 .stat-box {
-    background: #f8f9fa;
-    border-radius: 16px;
+    background: linear-gradient(135deg, #ffffff, #f8fafc);
+    border-radius: 18px;
     padding: 20px;
-    margin-bottom: 15px;
-    transition: 0.3s;
-}
-
-.stat-box:hover {
-    transform: translateY(-4px);
 }
 
 .stat-box h2 {
     color: #198754;
-    font-weight: bold;
+    font-weight: 800;
 }
 
-input, select, textarea {
+/* Forms */
+label {
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
     width: 100%;
-    padding: 10px 14px;
-    border: 1px solid #ced4da;
-    border-radius: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #dbe2ea;
+    background: white;
+    color: #111;
 }
 
-input:focus {
-    outline: none;
+input:focus,
+select:focus,
+textarea:focus {
     border-color: #198754;
-    box-shadow: 0 0 0 0.15rem rgba(25,135,84,.25);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(25,135,84,0.12);
 }
 
-h1, h2, h3 {
-    letter-spacing: 0.3px;
+/* Tables */
+.table thead th {
+    background: #198754 !important;
+    color: white !important;
+}
+
+/* Standard Alert / Disclaimer Box */
+.alert,
+.alert-info {
+    background: #eaf7ff;
+    border: 1px solid #bfe4ff;
+    color: #0f172a !important;
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6,
+p, span, div, td, th, li, strong, small {
+    color: inherit;
+}
+
+/* Animation */
+.fade-in {
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================= */
+/* DARK MODE */
+/* ========================= */
+
+body.dark-mode {
+    background: linear-gradient(135deg, #0f172a, #111827);
+    color: #f8fafc;
+}
+
+body.dark-mode .card {
+    background: #1e293b;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+body.dark-mode .stat-box {
+    background: #334155;
+}
+
+body.dark-mode .stat-box h2 {
+    color: #22c55e;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #0f172a;
+    border: 1px solid #475569;
+    color: #ffffff;
+}
+
+body.dark-mode input::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark-mode .table {
+    color: #ffffff;
+}
+
+body.dark-mode .table td,
+body.dark-mode .table th {
+    background: transparent;
+    color: #ffffff !important;
+}
+
+body.dark-mode .list-group-item {
+    background: transparent;
+    color: #ffffff;
+}
+
+/* Dark Mode Alert / Disclaimer Fix */
+body.dark-mode .alert,
+body.dark-mode .alert-info {
+    background: #0f766e;
+    border: 1px solid #14b8a6;
+    color: #ffffff !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode div,
+body.dark-mode td,
+body.dark-mode th,
+body.dark-mode li,
+body.dark-mode strong,
+body.dark-mode small,
+body.dark-mode label,
+body.dark-mode a {
+    color: #ffffff !important;
+}
+
+body.dark-mode .navbar-brand {
+    color: white !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
 }

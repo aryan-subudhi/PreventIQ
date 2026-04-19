@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body p-5">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <h1 class="fw-bold text-success m-0">👤 My Dashboard</h1>
+            <a href="/" class="btn btn-success px-4">+ New Assessment</a>
+        </div>
+
+        <!-- Stats -->
+        <div class="row g-4 mb-4 text-center">
+
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <h6>Total Assessments</h6>
+                    <h2>{{ total_assessments }}</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <h6>Latest BMI</h6>
+                    <h2>{{ latest_bmi }}</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <h6>Average Risk</h6>
+                    <h2>{{ avg_risk }}%</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <h6>High Risk</h6>
+                    <h2>{{ high_risk }}</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Trend Chart -->
+        <div class="card p-4 mb-4 border-0 rounded-4">
+            <h3 class="fw-bold mb-4">📈 Health Risk Trends</h3>
+
+            {% if total_assessments > 0 %}
+                <div style="height: 420px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            {% else %}
+                <p class="text-muted">No trend data available yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Recent Records -->
+        <div class="card p-4 border-0 rounded-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <h4 class="m-0 fw-bold">🕒 Recent Records</h4>
+                <a href="/history/" class="btn btn-outline-secondary btn-sm">
+                    View All
+                </a>
+            </div>
+
+            {% if recent_records %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>BMI</th>
+                            <th>Diabetes</th>
+                            <th>BP</th>
+                            <th>Obesity</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in recent_records %}
+                        <tr>
+                            <td>{{ item.created_at|date:"d M Y" }}</td>
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.bmi }}</td>
+                            <td>{{ item.diabetes }}%</td>
+                            <td>{{ item.bp }}%</td>
+                            <td>{{ item.obesity }}%</td>
+                            <td>
+                                <a href="/view/{{ item.id }}/" class="btn btn-sm btn-info">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+            {% else %}
+                <p class="text-muted">No records yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const canvas = document.getElementById("trendChart");
+    if (!canvas) return;
+
+    const labels = JSON.parse('{{ trend_labels|escapejs }}');
+    const diabetes = JSON.parse('{{ diabetes_values|escapejs }}');
+    const bp = JSON.parse('{{ bp_values|escapejs }}');
+    const obesity = JSON.parse('{{ obesity_values|escapejs }}');
+
+    new Chart(canvas, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Diabetes %",
+                    data: diabetes,
+                    borderColor: "#4dabf7",
+                    backgroundColor: "#4dabf7",
+                    borderWidth: 3,
+                    tension: 0.35,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    fill: false
+                },
+                {
+                    label: "BP %",
+                    data: bp,
+                    borderColor: "#51cf66",
+                    backgroundColor: "#51cf66",
+                    borderWidth: 3,
+                    tension: 0.35,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    fill: false
+                },
+                {
+                    label: "Obesity %",
+                    data: obesity,
+                    borderColor: "#ff6b6b",
+                    backgroundColor: "#ff6b6b",
+                    borderWidth: 3,
+                    tension: 0.35,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    fill: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        padding: 20
+                    }
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                }
+            },
+
+            interaction: {
+                mode: 'nearest',
+                axis: 'x',
+                intersect: false
+            },
+
+            scales: {
+                x: {
+                    grid: {
+                        display: true
+                    },
+                    ticks: {
+                        autoSkip: false,
+                        maxRotation: 0,
+                        minRotation: 0,
+                        padding: 10,
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                y: {
+                    min: 0,
+                    max: 100,
+                    ticks: {
+                        stepSize: 10,
+                        font: {
+                            size: 14
+                        }
+                    },
+                    grid: {
+                        display: true
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -26,50 +26,68 @@ def predict_risk(data):
 
     prediction = model.predict(features)[0]
 
-    score = 20
+    diabetes_score = 20
+    bp_score = 15
+    obesity_score = 10
 
-    if bmi > 25:
-        score += 15
-    if bmi > 30:
-        score += 10
+    explanations = []
 
-    if data.exercise_days < 3:
-        score += 10
-
-    if data.stress_level > 6:
-        score += 10
-
+    # Diabetes
     if data.sugar_intake > 6:
-        score += 15
+        diabetes_score += 15
+        explanations.append("🍬 High sugar intake increased diabetes risk.")
 
     if data.family_history:
-        score += 15
+        diabetes_score += 15
+        explanations.append("🧬 Family history increased diabetes risk.")
+
+    if data.exercise_days < 3:
+        diabetes_score += 10
+        explanations.append("🏃 Low exercise increased diabetes risk.")
 
     if prediction == 1:
-        score += 10
+        diabetes_score += 10
+        explanations.append("🤖 ML model detected additional diabetes risk factors.")
 
-    diabetes = min(score, 100)
+    # BP
+    if data.stress_level > 6:
+        bp_score += 20
+        explanations.append("😰 High stress increased blood pressure risk.")
 
-    bp = min(
-        15 +
-        (15 if data.stress_level > 6 else 0) +
-        (10 if data.sleep_hours < 6 else 0) +
-        (10 if data.smoking else 0) +
-        (10 if bmi > 27 else 0),
-        100
-    )
+    if data.sleep_hours < 6:
+        bp_score += 15
+        explanations.append("😴 Low sleep increased blood pressure risk.")
 
-    obesity = min(
-        10 +
-        (20 if bmi > 25 else 0) +
-        (20 if bmi > 30 else 0) +
-        (10 if data.exercise_days < 3 else 0),
-        100
-    )
+    if data.smoking:
+        bp_score += 10
+        explanations.append("🚬 Smoking increased blood pressure risk.")
+
+    # Obesity
+    if bmi > 25:
+        obesity_score += 20
+        explanations.append("⚖️ Higher BMI increased obesity risk.")
+
+    if bmi <= 25:
+        explanations.append("✅ Healthy BMI reduced obesity risk.")
+
+    if data.exercise_days < 3:
+        obesity_score += 10
+        explanations.append("🏃 Low activity increased obesity risk.")
+
+    if data.exercise_days >= 4:
+        explanations.append("💪 Regular exercise helped reduce risk.")
+
+    if data.sleep_hours >= 7:
+        explanations.append("🌙 Good sleep supported healthier outcomes.")
+
+    diabetes = min(diabetes_score, 100)
+    bp = min(bp_score, 100)
+    obesity = min(obesity_score, 100)
 
     return {
         "bmi": bmi,
         "diabetes": diabetes,
         "bp": bp,
-        "obesity": obesity
+        "obesity": obesity,
+        "explanations": explanations
     }

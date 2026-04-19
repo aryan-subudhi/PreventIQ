@@ -1,68 +1,70 @@
 # 🏥 PreventIQ – AI Lifestyle Disease Risk Forecast
 
-PreventIQ is a Django-based healthcare web application designed to identify the risk of lifestyle diseases such as **Diabetes, High Blood Pressure, and Obesity** using user health and behavior data.
+PreventIQ is a full-stack Django web application that predicts lifestyle disease risks such as Diabetes, Blood Pressure, and Obesity using health indicators, custom logic, and machine learning.
 
-It promotes **preventive healthcare** by helping users understand their future risk early and take action before serious illness develops.
-
----
-
-# ❗ Problem Statement
-
-Many people develop lifestyle diseases silently over time due to:
-
-- Poor diet habits
-- Lack of exercise
-- High stress
-- Inadequate sleep
-- Smoking
-- Family medical history
-- Lack of regular health screening
-- Low awareness of risk factors
-
-Most people only realize the problem after symptoms appear, when treatment becomes more expensive and difficult.
-
-Traditional hospital visits are often reactive, not preventive.
+It includes separate dashboards for users and admins, analytics, history management, exports, dark mode, charts, and automated tests.
 
 ---
 
-# ✅ Proposed Solution
+# 🚨 Problem Statement
 
-PreventIQ provides a simple digital self-assessment platform where users can enter their daily lifestyle and health details.
+Lifestyle diseases are increasing due to poor habits like:
 
-The system then:
+- unhealthy diet
+- lack of exercise
+- stress
+- smoking
+- poor sleep
 
-- Calculates BMI
-- Analyzes risk factors
-- Predicts possible disease risk levels
-- Shows visual risk reports
-- Gives personalized prevention suggestions
-- Stores assessment history for progress tracking
+Most people do not realize their risk early enough.
 
-This encourages users to take early preventive steps and build healthier habits.
-
----
-
-# 🌍 Real-World Impact
-
-PreventIQ can help:
-
-- Individuals monitor their health regularly
-- Students learn health awareness
-- Clinics offer pre-screening tools
-- Corporate wellness programs
-- Communities promote preventive care
+Traditional healthcare systems often focus on treatment after disease appears, instead of early prevention.
 
 ---
 
-# 🚀 Features
+# ✅ Solution
+
+PreventIQ helps users estimate health risks early using personal lifestyle data.
+
+Users can:
+
+- assess their health risks
+- track progress over time
+- view trends
+- download reports
+- understand why scores changed
+
+Admins can:
+
+- monitor platform analytics
+- manage all records
+- view system insights
+
+This promotes preventive healthcare.
+
+---
+
+# ✨ Key Features
 
 ## 🔐 Authentication
 - User Registration
-- User Login
-- User Logout
+- Login / Logout
+- Protected Routes
+- Role-Based Access Control
+
+## 👤 User Dashboard
+- Total Assessments
+- Latest BMI
+- Average Risk Score
+- High Risk Status
+- Health Trend Charts
+- Recent Records
 
 ## 🩺 Health Assessment
-- Age, Weight, Height
+Input fields:
+- Age
+- Weight
+- Height
 - Sleep Hours
 - Exercise Frequency
 - Stress Level
@@ -70,16 +72,63 @@ PreventIQ can help:
 - Family History
 - Sugar Intake
 
-## 🤖 Intelligent Prediction Engine
+## 🤖 Prediction Engine
 - BMI Calculation
 - Diabetes Risk %
 - Blood Pressure Risk %
 - Obesity Risk %
+- Explainable Results
 
-## 📊 Dashboard
-- Chart visualization
-- Personalized recommendations
+## 📜 History Management
+- View History
+- Search Records
+- Risk Filters
+- Detailed Record Page
+- Edit Records
+- Delete Records
 
-## 📜 User History
-- Stores previous assessments
-- User-specific records
+## 📊 Admin Dashboard
+- Total Users
+- Total Assessments
+- Average BMI
+- High Risk Users
+- Risk Distribution Charts
+- Average Risk Charts
+
+## 🛠 Admin Management
+- View All Records
+- Search All Records
+- Edit Any Record
+- Delete Any Record
+
+## 📁 Reports
+- PDF Export
+- Excel Export
+
+## 🎨 UI / UX
+- Premium Interface
+- Dark Mode
+- Responsive Design
+- Interactive Charts
+
+## 🧪 Testing
+- Django Automated Tests
+- Route Tests
+- Logic Tests
+- Authentication Tests
+
+---
+
+# 🧰 Tech Stack
+
+- Python
+- Django
+- SQLite
+- HTML
+- CSS
+- Bootstrap
+- JavaScript
+- Chart.js
+- OpenPyXL
+- ReportLab
+- Scikit-learn
